@@ -26,6 +26,7 @@ describe("Geocoder#inputControl", () => {
     });
     const inputEl = container.querySelector(".maplibregl-ctrl-geocoder input");
     const clearEl = container.querySelector(".maplibregl-ctrl-geocoder button");
+    expect(inputEl.id).toBe("maplibregl-ctrl-geocoder--input");
 
     const loadingPromise = geocoder.once("loading");
     const resultPromise = geocoder.once("result");
@@ -55,16 +56,6 @@ describe("Geocoder#inputControl", () => {
     expect(
       container.querySelector(".maplibregl-ctrl-geocoder input").placeholder
     ).toBe("foo to the bar");
-  });
-
-  test("search input has an id that a label can point to", () => {
-    setup({});
-    const inputEl = container.querySelector(".maplibregl-ctrl-geocoder input");
-    const label = document.createElement("label");
-    label.htmlFor = "maplibregl-ctrl-geocoder--input";
-    container.prepend(label);
-
-    expect(label.control).toBe(inputEl);
   });
 
 
