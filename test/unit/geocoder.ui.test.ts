@@ -26,6 +26,7 @@ describe("Geocoder#inputControl", () => {
     });
     const inputEl = container.querySelector(".maplibregl-ctrl-geocoder input");
     const clearEl = container.querySelector(".maplibregl-ctrl-geocoder button");
+    expect(inputEl.id).toBe("maplibregl-ctrl-geocoder--input");
 
     const loadingPromise = geocoder.once("loading");
     const resultPromise = geocoder.once("result");
