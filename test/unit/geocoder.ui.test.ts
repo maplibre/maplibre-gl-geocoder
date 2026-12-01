@@ -299,6 +299,24 @@ describe("Geocoder#inputControl", () => {
   }
   );
 
+  test("enter key press with a single point result caps the zoom at the default zoom of 16", async () => {
+    setup({
+      features: [Features.QUEEN_STREET],
+      showResultsWhileTyping: false,
+    });
+
+    const inputEl = container.querySelector(".maplibregl-ctrl-geocoder input");
+    const mapFitBoundsMock = vi.spyOn(map, "fitBounds");
+
+    geocoder.setInput("Queen Street");
+    const resultPromise = geocoder.once("results");
+    inputEl.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    await resultPromise;
+
+    expect(mapFitBoundsMock).toHaveBeenCalledTimes(1);
+    expect(mapFitBoundsMock.mock.calls[0][1]).toMatchObject({ padding: 100, maxZoom: 16 });
+  });
+
   test("options.showResultsWhileTyping=true, enter on a highlighted result selects only that result", async () => {
     setup({
       features: [Features.PARIS, Features.LONDON],
