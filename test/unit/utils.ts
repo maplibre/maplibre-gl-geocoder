@@ -40,7 +40,7 @@ export class MapMock {
 
 export function createMarkerMock(removeSpy?: () => void) {
     const markerWithSpy = vi.fn();
-    markerWithSpy.mockImplementation(() => {
+    markerWithSpy.mockImplementation(function () {
         const obj = {
             setLngLat: () => { return obj; },
             addTo: () => { return obj; },
@@ -54,7 +54,7 @@ export function createMarkerMock(removeSpy?: () => void) {
 
 export function createPopupMock() {
     const popupWithSpy = vi.fn();
-    popupWithSpy.mockImplementation(() => {
+    popupWithSpy.mockImplementation(function () {
         const obj = {
             setHTML: () => { return obj; },
         }

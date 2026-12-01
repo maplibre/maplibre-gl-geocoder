@@ -3,7 +3,8 @@ import subtag from "subtag";
 import debounce from "lodash.debounce";
 import extend from "xtend";
 import { EventEmitter } from "events";
-import type { Marker, Popup, Map, FlyToOptions, MarkerOptions, default as MaplibreGl } from "maplibre-gl";
+import type { Marker, Popup, Map, FlyToOptions, MarkerOptions } from "maplibre-gl";
+import type * as MaplibreGl from "maplibre-gl";
 
 import { exceptions } from "./exceptions";
 import localization from "./localization";
@@ -603,7 +604,7 @@ export default class MaplibreGeocoder {
     return el;
   }
 
-  createIcon(name: string, path: string) {
+  createIcon(name: string, path: string): SVGSVGElement {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute(
       "class",
@@ -627,7 +628,7 @@ export default class MaplibreGeocoder {
     return icon;
   }
 
-  onRemove() {
+  onRemove(): this {
     this.container.remove();
 
     if (this.options.trackProximity && this._map) {
@@ -711,11 +712,11 @@ export default class MaplibreGeocoder {
     }
   }
 
-  _showButton() {
+  _showButton(): void {
     if (this._inputEl.value.length > 0) this._clearEl.style.display = "block";
   }
 
-  _hideButton() {
+  _hideButton(): void {
     if (this._typeahead.selected) this._clearEl.style.display = "none";
   }
 
@@ -731,7 +732,7 @@ export default class MaplibreGeocoder {
   // This can sometimes cause strange behavior as this function is called before our own onKeyDown handler and thus
   //  we cannot depend on some internal values of the suggestion state like `selected` as those will change or before
   //  our onKeyDown handler.
-  _onChange() {
+  _onChange(): void {
     const selected = this._typeahead.selected;
 
     // If a suggestion was selected
@@ -923,16 +924,10 @@ export default class MaplibreGeocoder {
   ) {
     this._loadingEl.style.display = "none";
 
-    let res = {} as MaplibreGeocoderResultsEvent;
-
-    if (!response) {
-      res = {
-        type: "FeatureCollection",
-        features: [],
-      };
-    } else {
-      res = response;
-    }
+    const res: MaplibreGeocoderResultsEvent = response || {
+      type: "FeatureCollection",
+      features: [],
+    };
 
     res.config = config;
     if (this.fresh) {
@@ -961,7 +956,7 @@ export default class MaplibreGeocoder {
       res.features = res.features.filter(this.options.filter);
     }
 
-    let typeaheadData: CarmenGeojsonFeature[] | MaplibreGeocoderSuggestion[] = [];
+    let typeaheadData: CarmenGeojsonFeature[] | MaplibreGeocoderSuggestion[];
     if ('suggestions' in res) {
       typeaheadData = res.suggestions;
     } else if ('place' in res) {
@@ -1031,7 +1026,7 @@ export default class MaplibreGeocoder {
    * @param ev - the event that triggered the clear, if available
    *
    */
-  clear(ev?: Event) {
+  clear(ev?: Event): void {
     this._clear(ev);
     this._inputEl.focus();
   }
@@ -1056,7 +1051,7 @@ export default class MaplibreGeocoder {
     }
   }
 
-  _onQueryResult(results: MaplibreGeocoderResults) {
+  _onQueryResult(results: MaplibreGeocoderResults): void {
     if (!('features' in results)) {
       return;
     }
@@ -1067,7 +1062,7 @@ export default class MaplibreGeocoder {
     this._onChange();
   }
 
-  _updateProximity() {
+  _updateProximity(): void {
     // proximity is designed for local scale, if the user is looking at the whole world,
     // it doesn't make sense to factor in the arbitrary centre of the map
     if (!this._map) {
@@ -1081,7 +1076,7 @@ export default class MaplibreGeocoder {
     }
   }
 
-  _collapse() {
+  _collapse(): void {
     // do not collapse if input is in focus
     if (!this._inputEl.value && this._inputEl !== document.activeElement)
       this.container.classList.add(
@@ -1089,7 +1084,7 @@ export default class MaplibreGeocoder {
       );
   }
 
-  _unCollapse() {
+  _unCollapse(): void {
     this.container.classList.remove(
       "maplibregl-ctrl-geocoder--collapsed"
     );
@@ -1099,25 +1094,25 @@ export default class MaplibreGeocoder {
    * Set & query the input
    * @param searchInput - location name or other search input
    */
-  async query(searchInput: string) {
+  async query(searchInput: string): Promise<void> {
     const results = await this._geocode(searchInput);
     this._onQueryResult(results);
   }
 
-  _renderError() {
+  _renderError(): void {
     const errorMessage =
       `<div class='maplibre-gl-geocoder--error'>${this._localize("errorConnectionFailed")}</div>`;
     this._renderMessage(errorMessage);
   }
 
-  _renderNoResults() {
+  _renderNoResults(): void {
     const errorMessage =
       `<div class='maplibre-gl-geocoder--error maplibre-gl-geocoder--no-results'>
         ${this._localize("errorNoResults")}</div>`;
     this._renderMessage(errorMessage);
   }
 
-  _renderMessage(msg: string) {
+  _renderMessage(msg: string): void {
     this._typeahead.update([]);
     this._typeahead.selected = null;
     this._typeahead.clear();

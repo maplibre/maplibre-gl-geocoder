@@ -7,7 +7,7 @@ import {
   test,
   expect,
 } from "vitest";
-import puppeteer, { Browser, Page } from "puppeteer";
+import { chromium, type Browser, type Page } from "playwright";
 import http, { Server } from "http";
 import st from "st";
 import { AddressInfo } from "net";
@@ -16,12 +16,17 @@ let server: Server;
 let browser: Browser;
 let page: Page;
 
+// Playwright CSS locators pierce open shadow roots, so no special combinator is needed
+const input = ".maplibregl-ctrl-geocoder--input";
+const result = ".maplibregl-ctrl-geocoder--result";
+const resultTitle = ".maplibregl-ctrl-geocoder--result-title";
+
 describe("Browser tests", () => {
   beforeAll(async () => {
     server = http.createServer(st(process.cwd()));
     await new Promise<void>((resolve) => server.listen(resolve));
 
-    browser = await puppeteer.launch({ args: ["--no-sandbox"] });
+    browser = await chromium.launch();
   });
 
   beforeEach(async () => {
@@ -35,7 +40,7 @@ describe("Browser tests", () => {
   });
 
   afterEach(async () => {
-    page.close();
+    await page.close();
   });
 
   afterAll(async () => {
@@ -46,37 +51,28 @@ describe("Browser tests", () => {
   });
 
   test("Input does not clear when used in a nested shadow DOM", async () => {
-    await page.focus("div >>> .maplibregl-ctrl-geocoder--input");
+    await page.locator(input).focus();
     await page.keyboard.type("england");
     await page.keyboard.press("Enter");
 
-    await page.waitForSelector("div >>> .maplibregl-ctrl-geocoder--result", {
-      visible: true,
-    });
+    await page.locator(result).first().waitFor({ state: "visible" });
 
-    const results = await page.$$eval(
-      "div >>> .maplibregl-ctrl-geocoder--result-title",
-      (elements) => elements.map((el) => el.textContent),
-    );
+    const results = await page.locator(resultTitle).allTextContents();
 
     expect(results).toEqual(["Queen Street", "London"]);
   });
 
   test("Show most recent search results after selecting a result and clicking on geocoder again", async () => {
-    await page.focus("div >>> .maplibregl-ctrl-geocoder--input");
+    await page.locator(input).focus();
     await page.keyboard.type("england");
     await page.keyboard.press("Enter");
 
-    await page.waitForSelector("div >>> .maplibregl-ctrl-geocoder--result", {
-      visible: true,
-    });
+    await page.locator(result).first().waitFor({ state: "visible" });
 
-    const searchResults = await page.$$('div >>> .maplibregl-ctrl-geocoder--result');
-    await searchResults[1].click();
+    await page.locator(result).nth(1).click();
 
-    await page.click("div >>> .maplibregl-ctrl-geocoder--input");
+    await page.locator(input).click();
 
-    const searchResults2 = await page.$$('div >>> .maplibregl-ctrl-geocoder--result');
-    expect(searchResults2.length).toBe(2);
+    expect(await page.locator(result).count()).toBe(2);
   });
 });

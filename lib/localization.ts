@@ -47,4 +47,6 @@ const errorConnectionFailed = {
   'fr': 'Une erreur est survenue lors de la connexion au serveur'
 }
 
-export default { placeholder, errorNoResults, errorConnectionFailed };
+const localization: {[key: string]: {[language: string]: string}} = { placeholder, errorNoResults, errorConnectionFailed };
+
+export default localization;

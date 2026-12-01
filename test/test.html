@@ -6,7 +6,6 @@
     <meta charset='utf-8'>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel='stylesheet' href='../node_modules/maplibre-gl/dist/maplibre-gl.css' />
-    <script src='../node_modules/maplibre-gl/dist/maplibre-gl.js'></script>
     <style>
         body { margin: 0; padding: 0; }
         html, body, #map { height: 100%; }
@@ -19,7 +18,9 @@
     href="../dist/maplibre-gl-geocoder.css"
 />
 <div id="map"></div>
-<script>
+<script type="module">
+    import * as maplibregl from '../node_modules/maplibre-gl/dist/maplibre-gl.mjs';
+
     /* eslint-disable camelcase */
     const map = new maplibregl.Map({
         container: 'map',

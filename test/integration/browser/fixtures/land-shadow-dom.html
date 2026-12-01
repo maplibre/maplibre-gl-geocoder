@@ -5,7 +5,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:;base64,=" />
-    <script src="/node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
     <script src="/dist/maplibre-gl-geocoder.js"></script>
     <style>
       body {
@@ -37,7 +36,9 @@
     </template>
 
     <div id="host"></div>
-    <script>
+    <script type="module">
+      import * as maplibregl from "/node_modules/maplibre-gl/dist/maplibre-gl.mjs";
+
       const host = document.getElementById("host");
       const shadowLevelOne = host.attachShadow({ mode: "open" });
 

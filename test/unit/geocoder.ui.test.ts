@@ -407,7 +407,7 @@ describe("Geocoder#inputControl", () => {
     });
     const clearEl = container.querySelector(".maplibregl-ctrl-geocoder button");
 
-    let checkVal = null;
+    const checkVal = null;
 
     const resultPromise = geocoder.once("result");
     geocoder.query("Golden Gate Bridge");
@@ -419,7 +419,6 @@ describe("Geocoder#inputControl", () => {
     await resultPromise;
     expect(typeof geocoder.lastSelected).toBe("string");
     expect(geocoder.lastSelected).not.toBe(checkVal);
-    checkVal = geocoder.lastSelected;
     clearEl.dispatchEvent(clickEvent);
   });
 

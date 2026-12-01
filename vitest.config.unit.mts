@@ -11,7 +11,6 @@ export default defineConfig({
         coverage: {
             provider: 'v8',
             reporter: ['json', 'html'],
-            all: true,
             include: ['lib'],
             reportsDirectory: './coverage/vitest/unit',
         },

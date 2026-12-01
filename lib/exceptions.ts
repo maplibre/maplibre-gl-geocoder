@@ -1,4 +1,4 @@
-export const exceptions = {
+export const exceptions: {[code: string]: {name: string; bbox: [[number, number], [number, number]]}} = {
   'fr': {
     'name': 'France',
     'bbox': [[-4.59235, 41.380007], [9.560016, 51.148506]]

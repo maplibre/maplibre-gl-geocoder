@@ -204,7 +204,7 @@ describe("geocoder", () => {
     await q;
     expect(e.features.length).toBe(1);
 
-    q = geocoder.query("District of Columbia");
+    geocoder.query("District of Columbia");
     e = await geocoder.once("results");
     expect(e.features[0].place_name).toBe(
       "Promise: Washington, District of Columbia, United States of America");
