@@ -1,4 +1,4 @@
-import { describe, test, expect, vi } from 'vitest';
+import { describe, test, expect, vi, afterEach } from 'vitest';
 import Features from "./mockFeatures";
 import { init, initHtmlElement, initNoMap, mockGeocoderApi } from "./utils";
 
@@ -18,6 +18,11 @@ describe("Geocoder#inputControl", () => {
     container = initResults.container;
     geocoder = initResults.geocoder;
   }
+
+  afterEach(() => {
+    // Some tests attach the container to the document so the input can take focus.
+    container?.remove();
+  });
 
   test("input", async () => {
     setup({
@@ -266,6 +271,53 @@ describe("Geocoder#inputControl", () => {
     // hover input, remove maplibregl-ctrl-geocoder--collapsed
     const hoverEvent = new Event("mouseenter", { bubbles: true, cancelable: true });
     wrapper.dispatchEvent(hoverEvent);
+    expect(wrapper.classList.contains("maplibregl-ctrl-geocoder--collapsed")).toBeFalsy();
+  });
+
+  test("options.collapsed=true, collapses after a result is selected", async () => {
+    setup({
+      collapsed: true,
+      features: [Features.QUEEN_STREET],
+    });
+    document.body.appendChild(container);
+    const wrapper = container.querySelector(".maplibregl-ctrl-geocoder");
+    const inputEl = container.querySelector(".maplibregl-ctrl-geocoder input");
+
+    const resultPromise = geocoder.once("result");
+    geocoder.query("Queen Street");
+    await resultPromise;
+
+    expect(inputEl.value).toBe("Queen Street, Maidstone, Kent, England, GBR");
+    expect(document.activeElement).not.toBe(inputEl);
+    expect(wrapper.classList.contains("maplibregl-ctrl-geocoder--collapsed")).toBeTruthy();
+  });
+
+  test("options.collapsed=true, collapses on mouseleave while the input shows the selected result", async () => {
+    setup({
+      collapsed: true,
+      features: [Features.QUEEN_STREET],
+    });
+    document.body.appendChild(container);
+    const wrapper = container.querySelector(".maplibregl-ctrl-geocoder");
+    const resultPromise = geocoder.once("result");
+    geocoder.query("Queen Street");
+    await resultPromise;
+
+    wrapper.dispatchEvent(new Event("mouseenter"));
+    expect(wrapper.classList.contains("maplibregl-ctrl-geocoder--collapsed")).toBeFalsy();
+    wrapper.dispatchEvent(new Event("mouseleave"));
+    expect(wrapper.classList.contains("maplibregl-ctrl-geocoder--collapsed")).toBeTruthy();
+  });
+
+  test("options.collapsed=true, stays open on mouseleave while the input shows a typed query", () => {
+    setup({
+      collapsed: true,
+    });
+    const wrapper = container.querySelector(".maplibregl-ctrl-geocoder");
+    geocoder.setInput("Paris");
+
+    wrapper.dispatchEvent(new Event("mouseenter"));
+    wrapper.dispatchEvent(new Event("mouseleave"));
     expect(wrapper.classList.contains("maplibregl-ctrl-geocoder--collapsed")).toBeFalsy();
   });
 
