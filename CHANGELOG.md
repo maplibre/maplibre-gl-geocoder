@@ -5,13 +5,14 @@
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
-- Close a collapsed geocoder after a result is selected ([#753](https://github.com/maplibre/maplibre-gl-geocoder/pull/753)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
-- Cap the zoom when fitting a single point result ([#752](https://github.com/maplibre/maplibre-gl-geocoder/pull/752)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 ## 1.10.0
+
 ### ✨ Features and improvements
+
 - Add the `maplibregl-ctrl-geocoder--input` id to the search input so a label can be associated with it ([#751](https://github.com/maplibre/maplibre-gl-geocoder/pull/751)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 
 ### 🐞 Bug fixes
+
 - Fix pressing Enter zooming to the map's maximum zoom when the results are a single point, by capping the zoom at the `zoom` option ([#286](https://github.com/maplibre/maplibre-gl-geocoder/issues/286)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - Fix a `collapsed` geocoder staying open after a result is selected ([#183](https://github.com/maplibre/maplibre-gl-geocoder/issues/183)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 
