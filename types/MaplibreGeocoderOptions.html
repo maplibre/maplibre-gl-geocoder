@@ -12,7 +12,7 @@
 <h1>Type Alias MaplibreGeocoderOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">MaplibreGeocoderOptions</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#bbox">bbox</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#clearandbluronesc">clearAndBlurOnEsc</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#clearonblur">clearOnBlur</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#collapsed">collapsed</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#countries">countries</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#debouncesearch">debounceSearch</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#enableeventlogging">enableEventLogging</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#externalgeocoder">externalGeocoder</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">features</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">config</span><span class="tsd-signature-symbol">:</span> <a href="MaplibreGeocoderApiConfig.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderApiConfig</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#filter">filter</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#flyto">flyTo</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">FlyToOptions</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#getitemvalue">getItemValue</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a> <span class="tsd-signature-symbol">|</span> <a href="MaplibreGeocoderSuggestion.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderSuggestion</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#language">language</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#limit">limit</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#localgeocoder">localGeocoder</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#localgeocoderonly">localGeocoderOnly</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#maplibregl">maplibregl</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-keyword">typeof</span> <span class="tsd-signature-type">MaplibreGl</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#marker">marker</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Marker</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#minlength">minLength</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#placeholder">placeholder</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#popup">popup</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Popup</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#popuprender">popupRender</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#proximity">proximity</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">latitude</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">longitude</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#proximityminzoom">proximityMinZoom</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#render">render</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a> <span class="tsd-signature-symbol">|</span> <a href="MaplibreGeocoderSuggestion.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderSuggestion</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#reversegeocode">reverseGeocode</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#reversemode">reverseMode</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;distance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;score&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#showresultmarkers">showResultMarkers</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">MarkerOptions</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#showresultswhiletyping">showResultsWhileTyping</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#trackproximity">trackProximity</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#types">types</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#zoom">zoom</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L46">index.ts:46</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L47">index.ts:47</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -62,7 +62,7 @@
 Search results will be limited to the bounding box.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L159">index.ts:159</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L160">index.ts:160</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="clearandbluronesc"><code class="tsd-tag">Optional</code><span>clear<wbr/>And<wbr/>Blur<wbr/>On<wbr/>Esc</span><a href="#clearandbluronesc" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">clearAndBlurOnEsc</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -75,7 +75,7 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L111">index.ts:111</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L112">index.ts:112</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="clearonblur"><code class="tsd-tag">Optional</code><span>clear<wbr/>On<wbr/>Blur</span><a href="#clearonblur" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">clearOnBlur</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -88,7 +88,7 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L116">index.ts:116</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L117">index.ts:117</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="collapsed"><code class="tsd-tag">Optional</code><span>collapsed</span><a href="#collapsed" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">collapsed</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -101,14 +101,14 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L106">index.ts:106</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L107">index.ts:107</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="countries"><code class="tsd-tag">Optional</code><span>countries</span><a href="#countries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">countries</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>A comma separated list of country codes to limit results to specified country or countries.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L154">index.ts:154</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L155">index.ts:155</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="debouncesearch"><code class="tsd-tag">Optional</code><span>debounce<wbr/>Search</span><a href="#debouncesearch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">debounceSearch</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -121,7 +121,7 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L126">index.ts:126</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L127">index.ts:127</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="enableeventlogging"><code class="tsd-tag">Optional</code><span>enable<wbr/>Event<wbr/>Logging</span><a href="#enableeventlogging" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">enableEventLogging</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -134,21 +134,21 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L86">index.ts:86</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L87">index.ts:87</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="externalgeocoder"><code class="tsd-tag">Optional</code><span>external<wbr/>Geocoder</span><a href="#externalgeocoder" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">externalGeocoder</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">features</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">config</span><span class="tsd-signature-symbol">:</span> <a href="MaplibreGeocoderApiConfig.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderApiConfig</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">&gt;</span></div>
 <div class="tsd-comment tsd-typography"><p>A function accepting the query string, current features list, and geocoder options which performs geocoding to supplement results from the Maplibre Geocoding API. Expected to return a Promise which resolves to an Array of <a href="CarmenGeojsonFeature.html" class="tsd-kind-type-alias">CarmenGeojsonFeature</a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L191">index.ts:191</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L192">index.ts:192</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="filter"><code class="tsd-tag">Optional</code><span>filter</span><a href="#filter" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">filter</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>A function which accepts a <a href="CarmenGeojsonFeature.html" class="tsd-kind-type-alias">CarmenGeojsonFeature</a> to filter out results from the Geocoding API response before they are included in the suggestions list. Return <code>true</code> to keep the item, <code>false</code> otherwise.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L195">index.ts:195</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L196">index.ts:196</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="flyto"><code class="tsd-tag">Optional</code><span>fly<wbr/>To</span><a href="#flyto" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">flyTo</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">FlyToOptions</span></div>
@@ -161,7 +161,7 @@ Search results will be limited to the bounding box.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L56">index.ts:56</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L57">index.ts:57</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getitemvalue"><code class="tsd-tag">Optional</code><span>get<wbr/>Item<wbr/>Value</span><a href="#getitemvalue" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">getItemValue</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a> <span class="tsd-signature-symbol">|</span> <a href="MaplibreGeocoderSuggestion.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderSuggestion</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span></div>
@@ -170,14 +170,14 @@ HTML tags in the output string will not be rendered.
 The default function returns the items's <code>text</code> property if it exists, otherwise the items's <code>place_name</code> property</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L174">index.ts:174</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L175">index.ts:175</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="language"><code class="tsd-tag">Optional</code><span>language</span><a href="#language" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">language</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Specify the language to use for response text and query result weighting. Options are IETF language tags comprised of a mandatory ISO 639-1 language code and optionally one or more IETF subtags for country or script. More than one value can also be specified, separated by commas. Defaults to the browser's language settings.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L135">index.ts:135</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L136">index.ts:136</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="limit"><code class="tsd-tag">Optional</code><span>limit</span><a href="#limit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">limit</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -190,14 +190,14 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L81">index.ts:81</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L82">index.ts:82</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="localgeocoder"><code class="tsd-tag">Optional</code><span>local<wbr/>Geocoder</span><a href="#localgeocoder" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">localGeocoder</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>A function accepting the query string which performs local geocoding to supplement results from the Maplibre Geocoding API. Expected to return an Array of <a href="CarmenGeojsonFeature.html" class="tsd-kind-type-alias">CarmenGeojsonFeature</a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L187">index.ts:187</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L188">index.ts:188</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="localgeocoderonly"><code class="tsd-tag">Optional</code><span>local<wbr/>Geocoder<wbr/>Only</span><a href="#localgeocoderonly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">localGeocoderOnly</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -210,7 +210,7 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L121">index.ts:121</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L122">index.ts:122</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="maplibregl"><code class="tsd-tag">Optional</code><span>maplibregl</span><a href="#maplibregl" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">maplibregl</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-keyword">typeof</span> <span class="tsd-signature-type">MaplibreGl</span></div>
@@ -223,7 +223,7 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L101">index.ts:101</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L102">index.ts:102</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="marker"><code class="tsd-tag">Optional</code><span>marker</span><a href="#marker" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">marker</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Marker</span></div>
@@ -236,7 +236,7 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L91">index.ts:91</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L92">index.ts:92</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="minlength"><code class="tsd-tag">Optional</code><span>min<wbr/>Length</span><a href="#minlength" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">minLength</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -249,7 +249,7 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L71">index.ts:71</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L72">index.ts:72</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="placeholder"><code class="tsd-tag">Optional</code><span>placeholder</span><a href="#placeholder" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">placeholder</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
@@ -262,7 +262,7 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L140">index.ts:140</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L141">index.ts:141</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="popup"><code class="tsd-tag">Optional</code><span>popup</span><a href="#popup" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">popup</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Popup</span></div>
@@ -275,14 +275,14 @@ The default function returns the items's <code>text</code> property if it exists
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L96">index.ts:96</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L97">index.ts:97</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="popuprender"><code class="tsd-tag">Optional</code><span>popup<wbr/>Render</span><a href="#popuprender" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">popupRender</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>A function that specifies how the results should be rendered in the popup menu. Any HTML in the returned string will be rendered.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L183">index.ts:183</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L184">index.ts:184</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="proximity"><code class="tsd-tag">Optional</code><span>proximity</span><a href="#proximity" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">proximity</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">latitude</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">longitude</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">}</span></div>
@@ -290,7 +290,7 @@ The default function returns the items's <code>text</code> property if it exists
 Search results closer to this point will be given higher priority.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L145">index.ts:145</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L146">index.ts:146</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="proximityminzoom"><code class="tsd-tag">Optional</code><span>proximity<wbr/>Min<wbr/>Zoom</span><a href="#proximityminzoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">proximityMinZoom</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -303,7 +303,7 @@ Search results closer to this point will be given higher priority.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L168">index.ts:168</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L169">index.ts:169</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="render"><code class="tsd-tag">Optional</code><span>render</span><a href="#render" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">render</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">item</span><span class="tsd-signature-symbol">:</span> <a href="CarmenGeojsonFeature.html" class="tsd-signature-type tsd-kind-type-alias">CarmenGeojsonFeature</a> <span class="tsd-signature-symbol">|</span> <a href="MaplibreGeocoderSuggestion.html" class="tsd-signature-type tsd-kind-type-alias">MaplibreGeocoderSuggestion</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span></div>
@@ -311,7 +311,7 @@ Search results closer to this point will be given higher priority.</p>
 Any HTML in the returned string will be rendered.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L179">index.ts:179</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L180">index.ts:180</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reversegeocode"><code class="tsd-tag">Optional</code><span>reverse<wbr/>Geocode</span><a href="#reversegeocode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">reverseGeocode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -324,14 +324,14 @@ Any HTML in the returned string will be rendered.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L76">index.ts:76</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L77">index.ts:77</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reversemode"><code class="tsd-tag">Optional</code><span>reverse<wbr/>Mode</span><a href="#reversemode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">reverseMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;distance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;score&quot;</span></div>
 <div class="tsd-comment tsd-typography"><p>Set the factors that are used to sort nearby results.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L163">index.ts:163</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L164">index.ts:164</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="showresultmarkers"><code class="tsd-tag">Optional</code><span>show<wbr/>Result<wbr/>Markers</span><a href="#showresultmarkers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">showResultMarkers</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">MarkerOptions</span></div>
@@ -344,7 +344,7 @@ Any HTML in the returned string will be rendered.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L131">index.ts:131</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L132">index.ts:132</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="showresultswhiletyping"><code class="tsd-tag">Optional</code><span>show<wbr/>Results<wbr/>While<wbr/>Typing</span><a href="#showresultswhiletyping" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">showResultsWhileTyping</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -357,7 +357,7 @@ Any HTML in the returned string will be rendered.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L66">index.ts:66</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L67">index.ts:67</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="trackproximity"><code class="tsd-tag">Optional</code><span>track<wbr/>Proximity</span><a href="#trackproximity" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">trackProximity</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -370,7 +370,7 @@ Any HTML in the returned string will be rendered.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L61">index.ts:61</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L62">index.ts:62</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="types"><code class="tsd-tag">Optional</code><span>types</span><a href="#types" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">types</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
@@ -378,7 +378,7 @@ Any HTML in the returned string will be rendered.</p>
 If reverseGeocode is enabled, you should specify one type. If you configure more than one type, the first type will be used.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L150">index.ts:150</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L151">index.ts:151</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="zoom"><code class="tsd-tag">Optional</code><span>zoom</span><a href="#zoom" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">zoom</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -391,7 +391,7 @@ If reverseGeocode is enabled, you should specify one type. If you configure more
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L51">index.ts:51</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L52">index.ts:52</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

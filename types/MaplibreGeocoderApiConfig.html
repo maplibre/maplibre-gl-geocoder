@@ -12,7 +12,7 @@
 <h1>Type Alias MaplibreGeocoderApiConfig</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">MaplibreGeocoderApiConfig</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#bbox">bbox</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#countries">countries</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#language">language</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#limit">limit</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#proximity">proximity</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#query">query</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#reversemode">reverseMode</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;distance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;score&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#types">types</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L198">index.ts:198</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L199">index.ts:199</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -38,56 +38,56 @@
 <div class="tsd-comment tsd-typography"><p>A bounding box given as an array in the format <code>[minX, minY, maxX, maxY]</code>. Search results will be limited to the bounding box.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L214">index.ts:214</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L215">index.ts:215</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="countries"><code class="tsd-tag">Optional</code><span>countries</span><a href="#countries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">countries</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>A comma separated list of country codes to limit results to specified country or countries.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L202">index.ts:202</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L203">index.ts:203</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="language"><code class="tsd-tag">Optional</code><span>language</span><a href="#language" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">language</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Specify the language to use for response text and query result weighting. Options are IETF language tags comprised of a mandatory ISO 639-1 language code and optionally one or more IETF subtags for country or script. More than one value can also be specified, separated by commas. Defaults to the browser's language settings.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L210">index.ts:210</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L211">index.ts:211</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="limit"><code class="tsd-tag">Optional</code><span>limit</span><a href="#limit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">limit</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Number of results to limit by</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L218">index.ts:218</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L219">index.ts:219</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="proximity"><code class="tsd-tag">Optional</code><span>proximity</span><a href="#proximity" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">proximity</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>A geographical point given as an object with <code>latitude</code> and <code>longitude</code> properties. Search results closer to this point will be given higher priority.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L222">index.ts:222</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L223">index.ts:223</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="query"><code class="tsd-tag">Optional</code><span>query</span><a href="#query" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">query</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p>Search query string</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L230">index.ts:230</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L231">index.ts:231</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reversemode"><code class="tsd-tag">Optional</code><span>reverse<wbr/>Mode</span><a href="#reversemode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">reverseMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;distance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;score&quot;</span></div>
 <div class="tsd-comment tsd-typography"><p>Set the factors that are used to sort nearby results.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L226">index.ts:226</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L227">index.ts:227</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="types"><code class="tsd-tag">Optional</code><span>types</span><a href="#types" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">types</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>A comma seperated list of types that filter results to match those specified. See <a href="https://docs.mapbox.com/api/search/#data-types">https://docs.mapbox.com/api/search/#data-types</a> for available types. If reverseGeocode is enabled, you should specify one type. If you configure more than one type, the first type will be used.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/9fe46044910af4c0b193a23e9805cda9bcd59312/lib/index.ts#L206">index.ts:206</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/maplibre/maplibre-gl-geocoder/blob/4a4bbf871086cffa7e6883c945e9cc15f38d4010/lib/index.ts#L207">index.ts:207</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
