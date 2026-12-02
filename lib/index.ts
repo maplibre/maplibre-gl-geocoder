@@ -397,6 +397,8 @@ export default class MaplibreGeocoder {
   private resultMarkers: Marker[];
   private fresh: boolean;
   private lastSelected: string | null;
+  /** The text that selecting the last result put in the input. */
+  private lastSelectedValue: string | null;
   private geocoderApi: MaplibreGeocoderApi;
   private typeaheadFactory: TypeaheadFactory;
 
@@ -405,6 +407,7 @@ export default class MaplibreGeocoder {
     this.options = extend({}, this.options, options);
     this.fresh = true;
     this.lastSelected = null;
+    this.lastSelectedValue = null;
     this.geocoderApi = geocoderApi;
     this.typeaheadFactory = typeaheadFactory;
   }
@@ -805,7 +808,10 @@ export default class MaplibreGeocoder {
     this._inputEl.scrollLeft = 0;
     this._inputEl.setSelectionRange(0, 0);
     this.lastSelected = JSON.stringify(selected);
+    this.lastSelectedValue = this._inputEl.value;
     this._typeahead.selected = null; // reset selection current selection value and set it to last selected
+    // A collapsed geocoder closes once a result is selected: blurring the input collapses it.
+    if (this.options.collapsed) this._inputEl.blur();
     this._eventEmitter.emit("result", { result: selected });
   }
 
@@ -1017,6 +1023,7 @@ export default class MaplibreGeocoder {
     this._removeMarker();
     this._removeResultMarkers();
     this.lastSelected = null;
+    this.lastSelectedValue = null;
     this._eventEmitter.emit("clear");
     this.fresh = true;
   }
@@ -1077,8 +1084,10 @@ export default class MaplibreGeocoder {
   }
 
   _collapse(): void {
-    // do not collapse if input is in focus
-    if (!this._inputEl.value && this._inputEl !== document.activeElement)
+    // do not collapse if input is in focus, or holds text other than the selected result,
+    // such as a query whose results the user is about to click
+    const value = this._inputEl.value;
+    if ((!value || value === this.lastSelectedValue) && this._inputEl !== document.activeElement)
       this.container.classList.add(
         "maplibregl-ctrl-geocoder--collapsed"
       );
