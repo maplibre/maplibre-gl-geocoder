@@ -1006,7 +1006,10 @@ export default class MaplibreGeocoder {
     }
 
     this._eventEmitter.emit("results", { features: localGeocoderResults });
-    this._eventEmitter.emit("error", { error });
+    // EventEmitter throws when an "error" event has no listener, which would hide the original error
+    if (this._eventEmitter.listenerCount("error") > 0) {
+      this._eventEmitter.emit("error", { error });
+    }
   }
 
   /**
