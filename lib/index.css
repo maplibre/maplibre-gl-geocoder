@@ -169,6 +169,7 @@
 }
 
 .maplibregl-ctrl-geocoder--icon-search {
+  fill: #333;
   position: absolute;
   top: 13px;
   left: 12px;
