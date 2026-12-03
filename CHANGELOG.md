@@ -1,5 +1,6 @@
 ## main
 ### ✨ Features and improvements
+- Darken the search icon from `#757575` to `#333` to match MapLibre's control icons ([#566](https://github.com/maplibre/maplibre-gl-geocoder/issues/566)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
