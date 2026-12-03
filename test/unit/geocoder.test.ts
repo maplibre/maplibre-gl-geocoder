@@ -794,6 +794,13 @@ describe("geocoder", () => {
     await expect(q).rejects.toBe("A mock error message");
   });
 
+  test("query rejects with the original error when there is no error listener", async () => {
+    setup({ errorMessage: "A mock error message" });
+    const renderErrorSpy = vi.spyOn(geocoder, "_renderError");
+    await expect(geocoder.query("12,")).rejects.toBe("A mock error message");
+    expect(renderErrorSpy).toHaveBeenCalledTimes(1);
+  });
+
   test("error is shown after an error occurred [with local geocoder]", async () => {
     setup({
       errorMessage: "mock error",
