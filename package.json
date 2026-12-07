@@ -52,7 +52,7 @@
     "eslint": "^10.16.0",
     "jsdom": "^31.0.1",
     "maplibre-gl": "^6.21.0",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "rolldown": "^1.4.0",
     "rolldown-plugin-dts": "^0.30.4",
     "st": "^4.0.15",
