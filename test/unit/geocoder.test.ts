@@ -631,6 +631,90 @@ describe("geocoder", () => {
     expect(removedSpy).toHaveBeenCalled();
   });
 
+  describe("when a response arrives late", () => {
+    type Response = { resolve: () => void; reject: () => void };
+    let responses: { [query: string]: Response };
+
+    /** A geocoder whose responses arrive when, and in the order, the test chooses. */
+    function setupWithManualResponses() {
+      responses = {};
+      setup({
+        showResultsWhileTyping: true,
+        geocoderApi: {
+          forwardGeocode: ({ query }) => new Promise((resolve, reject) => {
+            responses[query as string] = {
+              resolve: () => resolve({
+                type: "FeatureCollection",
+                features: [{ ...Features.PARIS, place_name: query as string }]
+              }),
+              reject: () => reject(new Error("failed")),
+            };
+          }),
+          reverseGeocode: vi.fn(),
+        },
+      });
+    }
+
+    async function respond(response: () => void) {
+      response();
+      await new Promise((resolve) => setTimeout(resolve));
+    }
+
+    const shownResults = () => geocoder["_typeahead"].data.map((result) => (result as CarmenGeojsonFeature).place_name);
+    const isLoading = () => geocoder["_loadingEl"].style.display === "block";
+
+    test("the results of a newer search stay", async () => {
+      setupWithManualResponses();
+      geocoder.setInput("Par");
+      geocoder.setInput("Paris");
+      await respond(responses["Paris"].resolve);
+      await respond(responses["Par"].resolve);
+      expect(shownResults()).toEqual(["Paris"]);
+    });
+
+    test("a failed search does not replace the results of a newer one", async () => {
+      setupWithManualResponses();
+      const errorSpy = vi.fn();
+      geocoder.on("error", errorSpy);
+      geocoder["_geocode"]("Par").catch(() => { });
+      geocoder.setInput("Paris");
+      await respond(responses["Paris"].resolve);
+      await respond(responses["Par"].reject);
+      expect(shownResults()).toEqual(["Paris"]);
+      expect(errorSpy).not.toHaveBeenCalled();
+    });
+
+    test("the loading icon stays until the newest search ends", async () => {
+      setupWithManualResponses();
+      geocoder.setInput("Par");
+      geocoder.setInput("Paris");
+      await respond(responses["Par"].resolve);
+      expect(isLoading()).toBe(true);
+      await respond(responses["Paris"].resolve);
+      expect(isLoading()).toBe(false);
+    });
+
+    test("a cleared geocoder stays empty", async () => {
+      setupWithManualResponses();
+      geocoder.setInput("Paris");
+      geocoder.clear();
+      expect(isLoading()).toBe(false);
+      await respond(responses["Paris"].resolve);
+      expect(shownResults()).toEqual([]);
+    });
+
+    test("query() selects the result of the newest query", async () => {
+      setupWithManualResponses();
+      const resultSpy = vi.fn();
+      geocoder.on("result", resultSpy);
+      geocoder.query("Par");
+      geocoder.query("Paris");
+      await respond(responses["Paris"].resolve);
+      await respond(responses["Par"].resolve);
+      expect(resultSpy.mock.calls.map(([{ result }]) => result.place_name)).toEqual(["Paris"]);
+    });
+  });
+
   test("geocoder#setLanguage", () => {
     setup({ language: "de-DE" });
     expect(geocoder.getLanguage()).toBe("de-DE");

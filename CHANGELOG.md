@@ -5,6 +5,7 @@
 
 ### 🐞 Bug fixes
 - Fix a failed search throwing `Unhandled error.` instead of the original error when there is no `error` listener ([#237](https://github.com/maplibre/maplibre-gl-geocoder/issues/237)) (by [@KhadeerBasha1232](https://github.com/KhadeerBasha1232))
+- Fix a late response replacing the results of a newer search, or reopening the results after the input was cleared (by [@Hellotravisss](https://github.com/Hellotravisss))
 - _...Add new stuff here..._
 
 ## 1.10.0
