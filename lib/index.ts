@@ -399,6 +399,8 @@ export default class MaplibreGeocoder {
   private lastSelected: string | null;
   /** The text that selecting the last result put in the input. */
   private lastSelectedValue: string | null;
+  /** Identifies the latest search. Responses to earlier ones are ignored. */
+  private _searchId = 0;
   private geocoderApi: MaplibreGeocoderApi;
   private typeaheadFactory: TypeaheadFactory;
 
@@ -748,6 +750,7 @@ export default class MaplibreGeocoder {
     if (JSON.stringify(selected) === this.lastSelected) {
       return;
     }
+    this._cancelSearch();
     this._clearEl.style.display = "none";
     if (this.options.flyTo) {
       let flyOptions: FlyToOptions;
@@ -854,6 +857,7 @@ export default class MaplibreGeocoder {
   }
 
   async _geocode(searchInput: string, isSuggestion = false, isPlaceId = false): Promise<MaplibreGeocoderResults> {
+    const searchId = ++this._searchId;
     this._loadingEl.style.display = "block";
     this._eventEmitter.emit("loading", { query: searchInput });
 
@@ -870,11 +874,20 @@ export default class MaplibreGeocoder {
         config,
         searchInput,
         isSuggestion,
-        localGeocoderResults);
+        localGeocoderResults,
+        searchId);
     } catch (err) {
-      this._handleGeocodeErrorResponse(err, localGeocoderResults);
+      if (searchId === this._searchId) {
+        this._handleGeocodeErrorResponse(err, localGeocoderResults);
+      }
     }
     return request;
+  }
+
+  /** Ignore the response of the search in progress, if any. */
+  private _cancelSearch(): void {
+    this._searchId++;
+    this._loadingEl.style.display = "none";
   }
 
   private _createGeocodeRequest(config: MaplibreGeocoderApiConfig, searchInput: string, isSuggestion: boolean, isPlaceId: boolean): Promise<MaplibreGeocoderResults> {
@@ -926,8 +939,10 @@ export default class MaplibreGeocoder {
     config: MaplibreGeocoderApiConfig,
     searchInput: string,
     isSuggestion: boolean,
-    localGeocoderResults: CarmenGeojsonFeature[]
+    localGeocoderResults: CarmenGeojsonFeature[],
+    searchId: number
   ) {
+    if (searchId !== this._searchId) return;
     this._loadingEl.style.display = "none";
 
     const res: MaplibreGeocoderResultsEvent = response || {
@@ -957,6 +972,7 @@ export default class MaplibreGeocoder {
     } catch {
       // on error, display the original result
     }
+    if (searchId !== this._searchId) return;
     // apply results filter if provided
     if (this.options.filter && res.features.length) {
       res.features = res.features.filter(this.options.filter);
@@ -1018,6 +1034,7 @@ export default class MaplibreGeocoder {
    */
   private _clear(ev?: Event) {
     if (ev) ev.preventDefault();
+    this._cancelSearch();
     this._inputEl.value = "";
     this._typeahead.selected = null;
     this._typeahead.clear();
@@ -1107,8 +1124,10 @@ export default class MaplibreGeocoder {
    * @param searchInput - location name or other search input
    */
   async query(searchInput: string): Promise<void> {
-    const results = await this._geocode(searchInput);
-    this._onQueryResult(results);
+    const request = this._geocode(searchInput);
+    const searchId = this._searchId;
+    const results = await request;
+    if (searchId === this._searchId) this._onQueryResult(results);
   }
 
   _renderError(): void {
@@ -1188,6 +1207,7 @@ export default class MaplibreGeocoder {
    */
   setInput(searchInput: string): this {
     // Set input value to passed value and clear everything else.
+    this._cancelSearch();
     this._inputEl.value = searchInput;
     this._typeahead.selected = null;
     this._typeahead.clear();
